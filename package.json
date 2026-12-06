@@ -2,11 +2,5 @@
   "name": "my-site",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "vercel dev"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^0.60.0"
-  }
+  "type": "module"
 }
