@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>림프핏 아카데미 | 피부관리사를 위한 복부관리 교육</title>
+  <style>
+    /* ===== 색상 (여기만 바꾸면 전체 색이 바뀌어요) ===== */
+    :root {
+      --main: #7b5cd6;      /* 주요 보라색 */
+      --main-dark: #5a3fb0; /* 진한 보라 (제목·로고) */
+      --soft: #f3effc;      /* 연보라 바탕 */
+      --cream: #fffaf5;     /* 따뜻한 크림 바탕 */
+      --text: #2f2a3d;      /* 본문 글자 */
+      --muted: #6b6480;     /* 흐린 글자 */
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif; background: var(--cream); color: var(--text); line-height: 1.7; }
+    a { color: inherit; }
+
+    /* ===== 상단 메뉴 ===== */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,250,245,.94); border-bottom: 1px solid #ece6f7; }
+    .nav { max-width: 1040px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .logo { font-weight: 800; font-size: 20px; color: var(--main-dark); text-decoration: none; }
+    .menu a { text-decoration: none; margin-left: 22px; font-size: 15px; color: var(--muted); }
+    .menu a:hover { color: var(--main-dark); }
+    .menu a.nav-cta { background: var(--main); color: #fff; padding: 8px 18px; border-radius: 999px; }
+
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 72px 20px; }
+
+    /* ===== 첫 화면 ===== */
+    .hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+    .tag { display: inline-block; background: var(--soft); color: var(--main-dark); font-size: 14px; font-weight: 600; padding: 6px 14px; border-radius: 999px; }
+    h1 { font-size: clamp(32px, 6vw, 52px); line-height: 1.25; margin: 18px 0 18px; color: var(--text); }
+    h1 span { color: var(--main); }
+    .lead { font-size: 18px; color: var(--muted); margin: 0 0 32px; }
+    .btn { display: inline-block; background: var(--main); color: #fff; text-decoration: none; font-weight: 600; padding: 14px 28px; border-radius: 999px; min-height: 48px; }
+    .btn:hover { background: var(--main-dark); }
+    .btn.line { background: transparent; color: var(--main-dark); border: 2px solid var(--main); margin-left: 8px; }
+    .hero-img { aspect-ratio: 1; border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; background: linear-gradient(135deg, #e4dbfa, #ffe3d3); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px; text-align: center; padding: 20px; }
+
+    /* ===== 공통 제목 ===== */
+    h2 { font-size: clamp(26px, 4vw, 34px); margin: 0 0 12px; }
+    .sub { color: var(--muted); margin: 0 0 36px; }
+
+    /* ===== 소개 ===== */
+    #about { background: var(--soft); max-width: none; }
+    #about .inner { max-width: 1040px; margin: 0 auto; }
+    .empty { color: #a59fb8; font-style: italic; }
+
+    /* ===== 서비스 ===== */
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service { background: #fff; border: 1px solid #ece6f7; border-radius: 24px; padding: 28px; }
+    .service .num { display: inline-block; width: 36px; height: 36px; line-height: 36px; text-align: center; border-radius: 50%; background: var(--soft); color: var(--main-dark); font-weight: 700; margin-bottom: 14px; }
+    .service h3 { margin: 0 0 8px; font-size: 20px; }
+    .service p { margin: 0; color: var(--muted); }
+
+    /* ===== 가격 ===== */
+    .price-list { list-style: none; margin: 0; padding: 0; background: #fff; border-radius: 24px; border: 1px solid #ece6f7; overflow: hidden; }
+    .price-list li { display: flex; justify-content: space-between; gap: 16px; padding: 22px 28px; border-bottom: 1px solid #f0ebf8; font-size: 17px; }
+    .price-list li:last-child { border-bottom: 0; }
+    .price-list strong { color: var(--main-dark); white-space: nowrap; }
+
+    /* ===== 문의하기 ===== */
+    .contact { background: var(--main); color: #fff; border-radius: 32px; padding: 56px 24px; text-align: center; }
+    .contact h2 { color: #fff; }
+    .contact p { opacity: .9; margin: 0 0 28px; }
+    .contact .btn { background: #fff; color: var(--main-dark); }
+
+    footer { text-align: center; padding: 32px 20px; color: var(--muted); font-size: 14px; }
+
+    /* ===== 휴대폰 화면 (767px 이하) ===== */
+    @media (max-width: 767px) {
+      .menu a:not(.nav-cta) { display: none; }
+      .hero, .services { grid-template-columns: 1fr; }
+      .hero-img { max-width: 280px; margin: 0 auto; }
+      .wrap { padding: 52px 20px; }
+      .btn { display: block; text-align: center; }
+      .btn.line { margin: 12px 0 0; }
+      .price-list li { padding: 18px 20px; font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="#">림프핏 아카데미</a>
+      <div class="menu">
+        <a href="#about">소개</a>
+        <a href="#services">서비스</a>
+        <a href="#price">가격</a>
+        <a class="nav-cta" href="#contact">문의하기</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 첫 화면 -->
+  <div class="wrap hero">
+    <div>
+      <span class="tag">피부관리사를 위한 교육</span>
+      <h1>복부관리,<br /><span>제대로 배우고 싶다면</span></h1>
+      <p class="lead">림프핏 아카데미에서 피부관리사 선생님들께 복부관리 방법을 알려드려요.</p>
+      <a class="btn" href="#contact">문의하기</a>
+      <a class="btn line" href="#price">가격 보기</a>
+    </div>
+    <div class="hero-img">대표 사진 자리<br />(images/hero.jpg)</div>
+  </div>
+
+  <!-- 소개 -->
+  <section class="wrap" id="about">
+    <div class="inner">
+      <h2>안녕하세요, 림프핏 아카데미예요</h2>
+      <p>림프핏 아카데미를 운영하고 있어요.</p>
+      <p class="empty">[아카데미 소개, 대표 경력 등을 입력해 주세요]</p>
+    </div>
+  </section>
+
+  <!-- 서비스 -->
+  <section class="wrap" id="services">
+    <h2>서비스</h2>
+    <p class="sub">피부관리사 선생님을 위한 과정이에요.</p>
+    <div class="services">
+      <div class="service"><span class="num">1</span><h3>로고</h3><p class="empty">[설명을 입력해 주세요]</p></div>
+      <div class="service"><span class="num">2</span><h3>브랜딩 패키지</h3><p class="empty">[설명을 입력해 주세요]</p></div>
+      <div class="service"><span class="num">3</span><h3>웹페이지</h3><p class="empty">[설명을 입력해 주세요]</p></div>
+    </div>
+  </section>
+
+  <!-- 가격 -->
+  <section class="wrap" id="price">
+    <h2>가격 안내</h2>
+    <p class="sub">부가세 포함 여부 등은 문의해 주세요.</p>
+    <ul class="price-list">
+      <li><span>로고</span><strong>150,000원</strong></li>
+      <li><span>브랜딩 패키지</span><strong>350,000원</strong></li>
+      <li><span>웹페이지</span><strong>500,000원</strong></li>
+    </ul>
+  </section>
+
+  <!-- 문의하기 -->
+  <section class="wrap" id="contact">
+    <div class="contact">
+      <h2>편하게 문의 주세요</h2>
+      <p>hello@example.com</p>
+      <a class="btn" href="mailto:hello@example.com">메일로 문의하기</a>
+    </div>
+  </section>
+
+  <footer>© 림프핏 아카데미</footer>
+</body>
+</html>

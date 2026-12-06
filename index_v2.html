@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>림프핏 아카데미 | 피부관리사를 위한 복부관리 교육</title>
+  <style>
+    /* ===== 색: 오프화이트 + 차콜 + 포인트 보라 1가지 ===== */
+    :root {
+      --bg: #faf8f5;
+      --line: #e4dfd8;
+      --text: #26242b;
+      --muted: #6a6670;
+      --point: #6b4fc8;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Pretendard", "Noto Sans KR", system-ui, sans-serif; line-height: 1.8; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; background: #ece8e2; }
+
+    /* ===== 헤더 ===== */
+    header { position: sticky; top: 0; z-index: 20; background: rgba(250,248,245,.95); border-bottom: 1px solid var(--line); }
+    .nav { max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 8px; }
+    .logo { font-weight: 800; font-size: 19px; letter-spacing: -.02em; margin-right: auto; }
+    .logo b { color: var(--point); }
+    .icon-btn { background: none; border: 1px solid var(--line); color: var(--text); height: 40px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .icon-btn:hover { border-color: var(--point); color: var(--point); }
+    .menu-btn { width: 44px; padding: 0; justify-content: center; border: 0; }
+    .drawer { display: none; border-top: 1px solid var(--line); }
+    .drawer.open { display: block; }
+    .drawer a { display: block; max-width: 1200px; margin: 0 auto; padding: 14px 24px; border-bottom: 1px solid var(--line); font-size: 16px; }
+    .drawer a:hover { color: var(--point); }
+
+    /* ===== 좌우 분할 ===== */
+    .split { max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+    .left { position: sticky; top: 100px; align-self: start; }
+    .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .14em; color: var(--point); }
+    .bar { width: 32px; height: 2px; background: var(--point); margin: 18px 0 22px; }
+    h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.2; letter-spacing: -.03em; margin: 16px 0 24px; font-weight: 800; }
+    h1 em { font-style: normal; color: var(--point); }
+    h2 { font-size: clamp(26px, 3.2vw, 36px); line-height: 1.3; letter-spacing: -.02em; margin: 0 0 8px; font-weight: 800; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 28em; }
+    .hero-img { aspect-ratio: 4/3; margin-top: 40px; }
+
+    /* 가격 */
+    .price { margin-top: 48px; }
+    .price ul { list-style: none; padding: 0; margin: 16px 0 0; border-top: 1px solid var(--text); }
+    .price li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .price li span { font-size: 17px; }
+    .price li strong { font-size: 17px; white-space: nowrap; }
+    .cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 32px; background: var(--text); color: var(--bg); font-weight: 700; padding: 14px 28px; border-radius: 999px; min-height: 48px; }
+    .cta:hover { background: var(--point); }
+
+    /* 오른쪽: 소개 · 프로필 · 서비스 */
+    .right section { padding-bottom: 72px; margin-bottom: 72px; border-bottom: 1px solid var(--line); }
+    .right section:last-child { border-bottom: 0; margin-bottom: 0; }
+    .profile { display: grid; grid-template-columns: 140px 1fr; gap: 28px; align-items: center; margin-top: 32px; }
+    .profile img { aspect-ratio: 1; border-radius: 50%; }
+    .profile .name { font-weight: 800; font-size: 20px; }
+    .profile .role { color: var(--muted); font-size: 15px; }
+    .about-text { font-size: 18px; margin-top: 28px; }
+
+    .service { display: grid; grid-template-columns: 180px 1fr; gap: 28px; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .service:first-of-type { border-top: 1px solid var(--line); margin-top: 28px; }
+    .service img { aspect-ratio: 1; border-radius: 4px; }
+    .service .no { font-size: 12px; font-weight: 700; color: var(--point); letter-spacing: .1em; }
+    .service h3 { font-size: 21px; margin: 4px 0 8px; letter-spacing: -.02em; }
+    .service p { margin: 0; color: var(--muted); }
+
+    .contact-line { font-size: 22px; font-weight: 700; margin-top: 16px; }
+    .contact-line a { border-bottom: 2px solid var(--point); }
+
+    footer { border-top: 1px solid var(--line); padding: 28px 24px; text-align: center; font-size: 13px; color: var(--muted); }
+
+    /* ===== 모바일 1열 ===== */
+    @media (max-width: 767px) {
+      .split { grid-template-columns: 1fr; gap: 56px; padding: 44px 20px; }
+      .left { position: static; }
+      .right section { padding-bottom: 52px; margin-bottom: 52px; }
+      .profile { grid-template-columns: 96px 1fr; gap: 18px; }
+      .service { grid-template-columns: 1fr; gap: 16px; }
+      .service img { aspect-ratio: 16/10; }
+      .cta { width: 100%; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="logo" href="#top">림프핏<b>.</b>아카데미</a>
+      <button class="icon-btn" id="langBtn">🌐 ENGLISH</button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="메뉴">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav class="drawer" id="drawer">
+      <a href="#about" data-en="About">소개</a>
+      <a href="#services" data-en="Courses">서비스</a>
+      <a href="#price" data-en="Pricing">가격</a>
+      <a href="#contact" data-en="Contact">문의하기</a>
+    </nav>
+  </header>
+
+  <main class="split" id="top">
+    <!-- ===== 왼쪽: 대표 사진 · 가격 · 문의 ===== -->
+    <div class="left">
+      <span class="eyebrow">LYMPHFIT ACADEMY</span>
+      <h1 data-en="Learn abdominal care<br/><em>the right way</em>">복부관리,<br/><em>제대로 배우는 곳</em></h1>
+      <p class="lead" data-en="Hands-on abdominal care training for skincare therapists.">피부관리사 선생님을 위한 실전 복부관리 교육 과정입니다.</p>
+      <img class="hero-img" src="images/hero.jpg" alt="복부관리 수업 장면" />
+
+      <div class="price" id="price">
+        <span class="eyebrow">PRICE</span>
+        <ul>
+          <li><span data-en="Basic Course">복부관리 기초과정</span><strong>300,000원</strong></li>
+          <li><span data-en="Advanced Course">복부관리 심화과정</span><strong>500,000원</strong></li>
+          <li><span data-en="1:1 Practice Coaching">1:1 실습 코칭</span><strong>800,000원</strong></li>
+        </ul>
+        <a class="cta" href="#contact" data-en="Contact us →">문의하기 →</a>
+      </div>
+    </div>
+
+    <!-- ===== 오른쪽: 소개 · 프로필 · 서비스 · 문의 ===== -->
+    <div class="right">
+      <section id="about">
+        <span class="eyebrow">ABOUT</span>
+        <div class="bar"></div>
+        <h2 data-en="Hello, this is<br/>LymphFit Academy">안녕하세요,<br/>림프핏 아카데미입니다</h2>
+        <div class="profile">
+          <img src="images/profile.jpg" alt="대표 프로필 사진" />
+          <div>
+            <div class="name" data-en="LymphFit">림프핏</div>
+            <div class="role" data-en="Academy Director">아카데미 운영</div>
+          </div>
+        </div>
+        <p class="about-text" data-en="We teach skincare therapists how to deliver effective abdominal care — from understanding lymph flow to hands-on technique.">피부관리사 선생님들이 현장에서 바로 쓸 수 있는 복부관리 방법을 알려드립니다. 림프의 흐름을 이해하는 것부터 손기술까지 차근차근 배워요.</p>
+      </section>
+
+      <section id="services">
+        <span class="eyebrow">COURSES</span>
+        <div class="bar"></div>
+        <h2 data-en="Courses">서비스</h2>
+
+        <div class="service">
+          <img src="images/service1.jpg" alt="림프 흐름 이론 수업" />
+          <div>
+            <span class="no">01</span>
+            <h3 data-en="Basic Course">복부관리 기초과정</h3>
+            <p data-en="Lymph flow and fundamental hand techniques.">림프 흐름의 이해와 기본 손기술</p>
+          </div>
+        </div>
+        <div class="service">
+          <img src="images/service2.jpg" alt="복부관리 실습" />
+          <div>
+            <span class="no">02</span>
+            <h3 data-en="Advanced Course">복부관리 심화과정</h3>
+            <p data-en="Client consultation and tailored care.">고객 상담과 맞춤 관리법</p>
+          </div>
+        </div>
+        <div class="service">
+          <img src="images/service3.jpg" alt="1:1 코칭" />
+          <div>
+            <span class="no">03</span>
+            <h3 data-en="1:1 Practice Coaching">1:1 실습 코칭</h3>
+            <p data-en="Private coaching on your schedule.">원하는 일정에 맞춘 개인 지도</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <span class="eyebrow">CONTACT</span>
+        <div class="bar"></div>
+        <h2 data-en="Feel free to reach out">편하게 문의 주세요</h2>
+        <p class="contact-line"><a href="mailto:hello@example.com">hello@example.com</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>© LymphFit Academy</footer>
+
+  <script>
+    // 메뉴(☰) 열기/닫기
+    const drawer = document.getElementById("drawer");
+    document.getElementById("menuBtn").onclick = () => drawer.classList.toggle("open");
+    drawer.querySelectorAll("a").forEach(a => a.onclick = () => drawer.classList.remove("open"));
+
+    // 언어 전환
+    const langBtn = document.getElementById("langBtn");
+    const items = document.querySelectorAll("[data-en]");
+    items.forEach(el => el.dataset.ko = el.innerHTML);
+    let lang = "ko";
+    langBtn.onclick = () => {
+      lang = lang === "ko" ? "en" : "ko";
+      items.forEach(el => el.innerHTML = el.dataset[lang]);
+      document.documentElement.lang = lang;
+      langBtn.textContent = lang === "ko" ? "🌐 ENGLISH" : "🌐 한국어";
+    };
+  </script>
+</body>
+</html>

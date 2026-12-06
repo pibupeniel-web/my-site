@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>림프핏아카데미 | 림프 관리 전문가 과정</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;600&family=Noto+Sans+KR:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --parchment: #fef9ef;
+      --paper: #f5eee1;
+      --taupe: #d1c9bf;
+      --ink: #2a2b2f;
+      --charcoal: #333333;
+      --graphite: #515151;
+      --seal: #b05a36;
+      --serif: "Noto Serif KR", serif;
+      --sans: "Noto Sans KR", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--parchment); color: var(--charcoal); font-family: var(--sans); letter-spacing: -0.023em; line-height: 1.6; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+
+    /* 헤더 */
+    header { position: sticky; top: 0; z-index: 10; background: rgba(254,249,239,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--taupe); }
+    .nav { max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-family: var(--serif); font-size: 20px; color: var(--ink); text-decoration: none; letter-spacing: 0; }
+    .logo em { color: var(--seal); font-style: normal; }
+    .nav-links { display: flex; gap: 28px; font-size: 15px; }
+    .nav-links a { text-decoration: none; color: var(--graphite); }
+    .nav-links a:hover { color: var(--ink); }
+    .lang-btn { background: none; border: 1px solid var(--taupe); border-radius: 40px; padding: 8px 16px; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); cursor: pointer; min-height: 40px; margin-left: auto; margin-right: 8px; }
+    .lang-btn:hover { border-color: var(--seal); color: var(--seal); }
+    @media (min-width: 768px) { .nav-links { margin-left: auto; margin-right: 24px; } .lang-btn { margin-left: 0; } }
+    .menu-btn { display: none; background: none; border: 0; width: 44px; height: 44px; cursor: pointer; }
+
+    /* 좌우 분할 히어로 */
+    .split { max-width: 1280px; margin: 0 auto; padding: 72px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .eyebrow { font-size: 13px; font-weight: 600; color: var(--seal); letter-spacing: .08em; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(38px, 5vw, 64px); line-height: 1.15; color: var(--ink); margin: 16px 0 24px; letter-spacing: 0; }
+    h1 em { font-style: italic; font-weight: 300; color: var(--seal); }
+    .lead { font-size: 18px; font-weight: 300; color: var(--graphite); max-width: 30em; }
+    .bar { width: 40px; height: 2px; background: var(--seal); margin: 40px 0 24px; }
+    .philosophy { font-size: 16px; color: var(--charcoal); max-width: 32em; }
+    .cta { display: inline-block; margin-top: 32px; background: var(--seal); color: var(--parchment); text-decoration: none; font-weight: 600; padding: 14px 32px; border-radius: 40px; min-height: 44px; }
+    .cta:hover { opacity: .9; }
+    .cta.ghost { background: none; color: var(--ink); border: 1px solid var(--ink); margin-left: 8px; }
+
+    .hero-img { border-radius: 24px; aspect-ratio: 4/5; width: 100%; object-fit: cover; background: var(--paper); }
+
+    /* 대상 */
+    section { max-width: 1280px; margin: 0 auto; padding: 72px 24px; border-top: 1px solid var(--taupe); }
+    h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(28px, 3.5vw, 40px); color: var(--ink); margin: 12px 0 40px; letter-spacing: 0; line-height: 1.25; }
+    h2 em { font-style: italic; font-weight: 300; color: var(--seal); }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+    .three h3 { font-family: var(--serif); font-weight: 400; font-size: 22px; color: var(--ink); margin: 0 0 12px; letter-spacing: 0; }
+    .three p { margin: 0; color: var(--graphite); }
+    .num { font-size: 13px; color: var(--seal); font-weight: 600; display: block; margin-bottom: 12px; }
+
+    /* 과정·가격 */
+    .price-list { list-style: none; padding: 0; margin: 0; }
+    .price-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 24px 0; border-bottom: 1px solid var(--taupe); }
+    .price-list li:first-child { border-top: 1px solid var(--ink); }
+    .course { font-family: var(--serif); font-size: 22px; color: var(--ink); letter-spacing: 0; }
+    .course small { display: block; font-family: var(--sans); font-size: 15px; color: var(--graphite); margin-top: 4px; letter-spacing: -0.023em; }
+    .price { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+    /* 갤러리 */
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .gallery img { border-radius: 24px; aspect-ratio: 1; object-fit: cover; width: 100%; background: var(--paper); }
+
+    /* 상담 챗 */
+    .consult { display: grid; grid-template-columns: 1fr 1.2fr; gap: 72px; align-items: start; }
+    #chat { background: var(--paper); border-radius: 24px; overflow: hidden; }
+    #log { height: 380px; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 85%; padding: 12px 16px; border-radius: 20px; line-height: 1.6; white-space: pre-wrap; font-size: 15px; }
+    .user { align-self: flex-end; background: var(--ink); color: var(--parchment); }
+    .bot { align-self: flex-start; background: var(--parchment); color: var(--charcoal); }
+    #form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--taupe); }
+    #input { flex: 1; border: 1px solid var(--taupe); background: var(--parchment); border-radius: 40px; padding: 12px 18px; font: inherit; outline: none; min-height: 44px; }
+    #input:focus { border-color: var(--seal); }
+    #send { border: 0; background: var(--seal); color: var(--parchment); border-radius: 40px; padding: 0 22px; font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; }
+    #send:disabled { opacity: .5; }
+
+    footer { border-top: 1px solid var(--taupe); padding: 40px 24px; text-align: center; font-size: 14px; color: var(--graphite); }
+
+    /* 모바일 1열 */
+    @media (max-width: 767px) {
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; background: var(--parchment); border-bottom: 1px solid var(--taupe); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 16px 24px; border-top: 1px solid var(--taupe); }
+      .menu-btn { display: block; }
+      .split, .consult { grid-template-columns: 1fr; gap: 40px; padding-top: 40px; }
+      .three, .gallery { grid-template-columns: 1fr; gap: 32px; }
+      .cta.ghost { margin-left: 0; margin-top: 12px; }
+      section { padding: 56px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav">
+      <a class="logo" href="#top">림프핏<em>·</em>아카데미</a>
+      <div class="nav-links" id="navLinks">
+        <a href="#who" data-en="For Whom">교육 대상</a>
+        <a href="#courses" data-en="Courses">과정 안내</a>
+        <a href="#gallery" data-en="In Class">수업 현장</a>
+        <a href="#consult" data-en="Consultation">상담 신청</a>
+      </div>
+      <button class="lang-btn" id="langBtn">🌐 ENGLISH</button>
+      <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2a2b2f" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 좌: 소개 문구 / 우: 대표 사진 -->
+    <div class="split">
+      <div>
+        <span class="eyebrow">LYMPH FIT ACADEMY</span>
+        <h1 data-en="Where your hands-on skill<br/>becomes <em>your expertise</em>">손끝의 기술이<br/><em>나의 전문성</em>이<br/>되는 곳</h1>
+        <p class="lead" data-en="Professional lymphatic care training for therapists, instructors, and future founders">관리사 · 강사 · 창업 준비자를 위한 림프 관리 전문 교육 과정</p>
+        <div class="bar"></div>
+        <p class="philosophy" data-en="[Your philosophy &amp; introduction — please fill in]">[작업 철학 · 대표 소개 2~3줄 — 직접 입력해 주세요]</p>
+        <a class="cta" href="#consult" data-en="Book a 1:1 Consultation">1:1 상담 신청</a>
+        <a class="cta ghost" href="#courses" data-en="View Courses ↗">과정 보기 ↗</a>
+      </div>
+      <img class="hero-img" src="images/hero.jpg" alt="림프핏아카데미 수업 장면" />
+    </div>
+
+    <section id="who">
+      <span class="eyebrow">FOR WHOM</span>
+      <h2 data-en="Who it's <em>for</em>">이런 분께 <em>필요합니다</em></h2>
+      <div class="three">
+        <div>
+          <span class="num">01</span>
+          <h3 data-en="Practicing Therapists">현직 관리사</h3>
+          <p data-en="[What this course changes for therapists — fill in]">[관리사에게 이 과정이 주는 변화 — 직접 입력]</p>
+        </div>
+        <div>
+          <span class="num">02</span>
+          <h3 data-en="Instructors · Trainers">강사 · 트레이너</h3>
+          <p data-en="[What this course changes for instructors — fill in]">[강사에게 이 과정이 주는 변화 — 직접 입력]</p>
+        </div>
+        <div>
+          <span class="num">03</span>
+          <h3 data-en="Future Founders">창업 준비자</h3>
+          <p data-en="[What this course changes for founders — fill in]">[창업 준비자에게 이 과정이 주는 변화 — 직접 입력]</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="courses">
+      <span class="eyebrow">COURSES</span>
+      <h2 data-en="Our <em>Courses</em>">과정 <em>안내</em></h2>
+      <ul class="price-list">
+        <li><div class="course"><span data-en="[Course 1]">[과정명 1]</span><small data-en="[One-line description]">[과정 설명 한 줄]</small></div><span class="price" data-en="Inquire">문의</span></li>
+        <li><div class="course"><span data-en="[Course 2]">[과정명 2]</span><small data-en="[One-line description]">[과정 설명 한 줄]</small></div><span class="price" data-en="Inquire">문의</span></li>
+        <li><div class="course"><span data-en="[Course 3]">[과정명 3]</span><small data-en="[One-line description]">[과정 설명 한 줄]</small></div><span class="price" data-en="Inquire">문의</span></li>
+      </ul>
+    </section>
+
+    <section id="gallery">
+      <span class="eyebrow">IN CLASS</span>
+      <h2 data-en="Inside the <em>Classroom</em>">수업 <em>현장</em></h2>
+      <div class="gallery">
+        <img src="images/work1.jpg" alt="수업 현장" />
+        <img src="images/work2.jpg" alt="실습 모습" />
+        <img src="images/work3.jpg" alt="수료 모습" />
+      </div>
+    </section>
+
+    <section id="consult">
+      <div class="consult">
+        <div>
+          <span class="eyebrow">CONSULTATION</span>
+          <h2 data-en="Find your course —<br/><em>just ask us</em>">나에게 맞는 과정,<br/><em>먼저 물어보세요</em></h2>
+          <p class="philosophy" data-en="Tell us what you do now and where you want to go, and we'll suggest the right course. Fees and schedules are shared in a 1:1 consultation.">지금 하고 계신 일과 목표를 알려주시면 알맞은 과정을 안내해 드려요. 수강료와 일정은 1:1 상담에서 정확히 안내드립니다.</p>
+        </div>
+        <div id="chat">
+          <div id="log"><div class="msg bot">안녕하세요, 림프핏아카데미입니다.
+지금 어떤 일을 하고 계신가요? (예: 관리사, 강사, 창업 준비 중)
+상황에 맞는 과정을 안내해 드릴게요.</div></div>
+          <form id="form">
+            <input id="input" placeholder="궁금한 과정이나 고민을 적어주세요" autocomplete="off" />
+            <button id="send" data-en="Send">보내기</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer data-en="© Lymph Fit Academy · [Contact]">© 림프핏아카데미 · [연락처 입력]</footer>
+
+  <script>
+    // 모바일 메뉴
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+    // 언어 전환
+    const langBtn = document.getElementById("langBtn");
+    const tEls = document.querySelectorAll("[data-en]");
+    tEls.forEach(el => el.dataset.ko = el.innerHTML);
+    const input0 = document.getElementById("input");
+    let lang = "ko";
+    langBtn.addEventListener("click", () => {
+      lang = lang === "ko" ? "en" : "ko";
+      tEls.forEach(el => el.innerHTML = el.dataset[lang]);
+      document.documentElement.lang = lang;
+      langBtn.textContent = lang === "ko" ? "🌐 ENGLISH" : "🌐 한국어";
+      input0.placeholder = lang === "ko" ? "궁금한 과정이나 고민을 적어주세요" : "Ask about courses or share your goals";
+      document.title = lang === "ko" ? "림프핏아카데미 | 림프 관리 전문가 과정" : "Lymph Fit Academy | Lymphatic Care Training";
+    });
+
+    // 상담 챗
+    const log = document.getElementById("log");
+    const form = document.getElementById("form");
+    const input = document.getElementById("input");
+    const send = document.getElementById("send");
+    const history = [];
+
+    function add(text, who) {
+      const d = document.createElement("div");
+      d.className = "msg " + who;
+      d.textContent = text;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      add(text, "user");
+      history.push({ role: "user", content: text });
+      send.disabled = true;
+      const pending = add("…", "bot");
+      try {
+        const r = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: history }),
+        });
+        const data = await r.json();
+        const reply = data.reply || data.error || "응답이 없습니다.";
+        pending.textContent = reply;
+        if (data.reply) history.push({ role: "assistant", content: reply });
+      } catch {
+        pending.textContent = "지금은 상담 연결이 어려워요. 사이트를 공개(배포)하면 작동합니다.";
+      } finally {
+        send.disabled = false;
+        input.focus();
+      }
+    });
+  </script>
+</body>
+</html>
